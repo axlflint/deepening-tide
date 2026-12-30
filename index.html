@@ -272,7 +272,7 @@ body{overflow:hidden;background:#10232a}
  @media(max-width:680px){.dialog:has(.service-layout){padding:13px}.service-layout{grid-template-columns:1fr;gap:12px}.service-character{min-height:230px;max-height:260px}.service-character-art{inset:0 0 55px;background-size:500% 200%}.service-character-copy{left:8px;right:8px;bottom:7px;padding:8px}.service-character-copy p{font-size:12px}}
  </style>
  <style>
- .title-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7vw 9vw;color:#f1e7d5;background:linear-gradient(90deg,#170c0beb 0%,#20110bc9 27%,#130c0a45 62%,#0b11162e 100%),linear-gradient(0deg,#091116b8,#0b101225 58%,#24130a70);backdrop-filter:brightness(.72) saturate(.78)}
+ .title-screen{position:fixed;inset:0;z-index:20;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7vw 9vw;color:#f1e7d5;background:radial-gradient(ellipse at 72% 42%,#423027 0%,#282021 36%,#17191c 72%,#101518 100%);contain:paint}
  .title-screen[hidden]{display:none}.title-brand{max-width:680px;margin-bottom:28px;text-shadow:0 4px 20px #050607}
  .title-kicker{display:block;margin-bottom:14px;color:#d2bb8f;font:700 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase}
  .title-brand h1{margin:0;font:700 clamp(48px,8vw,112px)/.86 'Arial Narrow',Arial,sans-serif;letter-spacing:-1px;color:#f0e5d2}
@@ -414,7 +414,7 @@ body{overflow:hidden;background:#10232a}
    <div class="title-brand"><span class="title-kicker">A fishing horror adventure</span><h1>THE DEEPENING<br>TIDE</h1><span class="title-rule">A BELLWATER VOYAGE</span></div>
    <nav class="title-actions" aria-label="Main menu">
      <button data-title-action="new">New Game</button>
-     <button data-title-action="continue" hidden>Continue voyage</button>
+     <button data-title-action="continue">Continue Voyage</button>
      <button data-title-action="settings">Settings</button>
      <button data-title-action="credits">Credits</button>
    </nav>
@@ -644,7 +644,7 @@ function updateTitleMenu(){let hasProgress=hasSavedVoyage(),newButton=document.q
 function showTitleScreen(){modal='title';keys.clear();fishing=null;$('overlay').classList.remove('open');$('characterScene').hidden=true;$('titleScreen').hidden=false;setCargoMenu(false);setVesselMenu(false);setAnchorMenu(false);updateTitleMenu()}
 function hasSeenIntro(){try{return localStorage.getItem('bellwater-intro-seen-v1')==='yes'}catch(e){return false}}
 function startVoyage(){modal='';$('titleScreen').hidden=true;updateTitleMenu();updateUI();canvas.focus();}
-function playNewGameIntro(){if(introTimer)clearTimeout(introTimer);modal='intro';keys.clear();$('titleScreen').hidden=true;$('overlay').classList.remove('open');$('characterScene').hidden=true;$('introScreen').hidden=false;let intro=$('introImage');intro.src='assets/video/bellwater-intro.gif?play='+Date.now();introTimer=setTimeout(skipNewGameIntro,20000)}
+function playNewGameIntro(){if(introTimer)clearTimeout(introTimer);introTimer=null;modal='intro';keys.clear();$('titleScreen').hidden=true;$('overlay').classList.remove('open');$('characterScene').hidden=true;$('introScreen').hidden=false;let intro=$('introImage');intro.onload=()=>{if(modal==='intro')introTimer=setTimeout(skipNewGameIntro,20000)};intro.onerror=()=>{intro.alt='Opening animation could not be loaded. Use Skip intro to continue.'};intro.src='assets/video/bellwater-intro.gif?play='+Date.now()}
 function skipNewGameIntro(){if(introTimer){clearTimeout(introTimer);introTimer=null}$('introScreen').hidden=true;startVoyage();if(s.chapter===0&&(s.mayorStage||0)===0)showMayorConversation()}
 function newVoyage(){if(hasSavedVoyage()&&!confirm('Start a new voyage and replace the saved voyage in this browser?'))return;s=fresh();dockMenuOpen=false;dockCameraHeading=null;dockCameraPort=null;dockCameraFocus=null;haste.charge=1;haste.active=false;updateUI();save(true);playNewGameIntro()}
 function titleSettings(){openDialog('title-settings',dialogHead('Settings','Voyage settings')+'<div class="shoprow"><span>Sound effects</span><button class="ghost" onclick="audioOn=!audioOn;sound();titleSettings()">'+(audioOn?'On':'Off')+'</button></div><div class="actions"><button class="secondary" onclick="closeDialog();showTitleScreen()">Back to title</button>'+closeButton()+'</div>')}
