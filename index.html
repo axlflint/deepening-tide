@@ -25,7 +25,12 @@
 .villager-label{padding:3px 7px;background:#161515d9;border:1px solid #a48a68;color:#ead9b6;font:700 11px Georgia,serif;letter-spacing:.3px}
 .ground-label,.port-label{font:11px Arial,sans-serif;color:#e4cd92;background:#182f36bb;border:1px solid #9a895a66;border-radius:4px;padding:3px 6px}
 .ground-ripple{position:absolute;width:190px;height:72px;transform:translate(-50%,-50%);overflow:visible}
+.fish-ground-shadow{position:absolute;transform:translate(-50%,-50%);object-fit:contain;opacity:.3;filter:brightness(0) saturate(100%) sepia(.25) hue-rotate(125deg);mix-blend-mode:multiply;pointer-events:none;animation:fishShadowDrift 3.8s ease-in-out infinite alternate}
+.fish-ground-shadow:nth-child(2){animation-delay:-1.4s}.fish-ground-shadow:nth-child(3){animation-delay:-2.7s}
+@keyframes fishShadowDrift{from{translate:-5px 0;scale:.92 1}to{translate:6px -2px;scale:1.05 .96}}
 .ground-ripple svg{display:block;width:100%;height:100%;overflow:visible}
+.relic-ripple{position:absolute;width:92px;height:92px;transform:translate(-50%,-50%);display:grid;place-items:center;border:3px solid #f3d36e;border-radius:50%;color:#fff0ad;font:700 11px Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px 4px #3a2100;background:radial-gradient(circle,#ffe28b77 0 14%,#e5b63d22 48%,transparent 70%);box-shadow:0 0 13px 5px #f2c34d99,inset 0 0 12px #ffe49a77;animation:relicPulse 1.5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes relicPulse{from{opacity:.65;scale:.88;filter:brightness(.9)}to{opacity:1;scale:1.12;filter:brightness(1.35)}}
 .ground-ripple .water-ring{fill:none;stroke:#e0e8e2;stroke-linecap:round;stroke-width:2.5;opacity:.78;transform-box:fill-box;transform-origin:center;animation:waterRing 3.4s ease-out infinite}
 .ground-ripple .ring-a{stroke-dasharray:31 8 18 12 26 10 14 20;animation-delay:0s}
 .ground-ripple .ring-b{stroke-dasharray:23 9 36 11 16 8 27 16;animation-delay:1.1s}
@@ -183,6 +188,7 @@ body{overflow:hidden;background:#10232a}
 </style>
 <style>
 .fish-preview{display:flex;align-items:center;justify-content:center;gap:12px;min-height:100px;margin:12px auto;padding:8px;background:#12262b;border:1px solid #455d5a;border-radius:5px;color:#e7d3a8;font:16px Georgia,serif}
+.fish-gauge{position:relative;width:min(250px,68vw);aspect-ratio:1;margin:14px auto 18px}.fish-gauge>svg{display:block;width:100%;height:100%;overflow:visible}.fish-dial-base,.fish-dial-zone{fill:none;stroke-width:15}.fish-dial-base{stroke:#273b3c}.fish-dial-zone{stroke:#68b288;stroke-linecap:round;filter:drop-shadow(0 0 5px #77d79a99)}.fish-needle{stroke:#f1d788;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffe6a6)}.fish-dial-silhouette{position:absolute;left:50%;top:50%;width:104px;height:72px;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}.fish-dial-silhouette img,.fish-dial-silhouette svg{display:block;width:92px!important;height:64px!important;max-width:100%;max-height:100%;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 2px 4px #0008)}.fish-needle-tip{fill:#fff0ba;stroke:#352b19;stroke-width:2}.fish-dial-center{fill:#d0b270;stroke:#f5e2ae;stroke-width:2}
 .fish-preview img{width:min(190px,55%);height:86px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}
 .fish-preview svg{width:130px;height:80px}
 .fishing-shadow img,.fishing-shadow svg{filter:brightness(0) opacity(.78)!important}
@@ -224,6 +230,7 @@ body{overflow:hidden;background:#10232a}
 .dock-buildings{inset:0;width:auto;height:auto;left:0;top:0;transform:none;display:block;pointer-events:none}
 .character-chat{position:absolute;z-index:5;left:14px;bottom:57px;display:flex;flex-direction:column;gap:7px;width:clamp(210px,22vw,290px);pointer-events:auto}
 .character-chat[hidden]{display:none}.character-chat-option{height:43px;display:flex;align-items:center;gap:10px;padding:3px 12px 3px 5px;background:linear-gradient(90deg,#08090bf2,#101113ed);border:1px solid #c5b99e;color:#f1e9dc;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%);text-align:left;box-shadow:0 3px 12px #05090a88}
+.character-chat-option[hidden]{display:none!important}
 .character-chat-option:hover,.character-chat-option:focus-visible{background:#382d2a;border-color:#e8d2a5;transform:translateX(3px)}.character-chat-option b{font:700 12px 'Arial Narrow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.35px;flex:1}
 .character-portrait{width:34px;height:34px;flex:none;display:grid;place-items:center;border:2px solid #baaa8a;border-radius:50%;font:700 16px Georgia,serif;color:#f2dfbb;background:radial-gradient(circle at 50% 35%,#c69570 0 24%,#352924 25% 44%,#101214 45%)}
 .butcher-portrait{background:radial-gradient(circle at 50% 35%,#bd896a 0 24%,#392520 25% 44%,#793c30 45%)}.mayor-portrait{background:radial-gradient(circle at 50% 35%,#d0aa8a 0 24%,#c9c2b1 25% 39%,#25262b 40%)}.old-portrait{background:radial-gradient(circle at 50% 35%,#c7a689 0 24%,#d8c9aa 25% 45%,#41362f 46%)}.mechanic-portrait{background:radial-gradient(circle at 50% 35%,#c39270 0 24%,#493a2e 25% 40%,#31434a 41%)}
@@ -325,6 +332,8 @@ body{overflow:hidden;background:#10232a}
 .journal-page:first-child{border-right:4px double #9c8968;box-shadow:inset -8px 0 12px #87745322}.journal-page:last-child{box-shadow:inset 8px 0 12px #87745322}
 .journal-page h2{margin:0 0 12px;text-align:center;font:700 22px Georgia,serif;color:#30271d}.journal-page h3{margin:0;padding:8px 10px;background:#367d70;color:#fff5db;font:700 14px Arial,sans-serif;letter-spacing:.3px}
 .journal-page p{font:14px/1.5 Georgia,serif;color:#413627}.journal-stat{display:flex;justify-content:space-between;gap:10px;margin:8px 0;padding:8px 10px;background:#e4d8b9;border:1px solid #c2b08b;font:12px Arial,sans-serif}.journal-catches{display:grid;gap:6px;margin-top:8px}.journal-catch{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px;background:#e9dfc4;border:1px solid #c4b48f;font:12px Arial,sans-serif}.journal-catch img,.journal-catch svg{width:52px;height:38px;object-fit:contain}.journal-catch b{display:block;color:#30261d}.journal-catch small{display:block;margin-top:3px;color:#675943;font-size:10px;line-height:1.35}.journal-catch em{padding:4px 6px;background:#8e4a40;color:#fff0d5;font:700 9px Arial,sans-serif;text-transform:uppercase;font-style:normal}.journal-note{margin-top:10px;padding:11px;background:#347c70;color:#fff3d2;font:13px/1.45 Georgia,serif}.journal-book-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 0;color:#f3e6c8;font:11px Arial,sans-serif}
+ .relic-ledger{display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px;background:#e4d8b9;border:1px solid #b8a37b;color:#33291d;font:12px/1.45 Arial,sans-serif}.relic-ledger img{width:88px;height:78px;flex:none;object-fit:contain;background:#171512;border:1px solid #8e7958}.relic-ledger b{display:block;margin-bottom:4px;font:700 15px Georgia,serif}
+.relic-fishing-preview{display:block;width:92px;height:78px;margin:8px auto;object-fit:contain;background:#090b0b;border:1px solid #927c5a;border-radius:4px}
 @media(max-width:700px){.dialog:has(.journal-book){padding:8px}.journal-book{padding:6px}.journal-spread{grid-template-columns:1fr;min-height:0}.journal-page{padding:13px}.journal-page:first-child{border-right:0;border-bottom:4px double #9c8968}.journal-catch{grid-template-columns:44px minmax(0,1fr) auto}.journal-catch img,.journal-catch svg{width:40px}}
 </style>
 </head>
@@ -345,6 +354,7 @@ body{overflow:hidden;background:#10232a}
   <button class="character-chat-option" data-chat-role="mayor"><span class="character-portrait mayor-portrait">T</span><b>Mayor Thomas Finch</b><span class="chat-key">E</span></button>
   <button class="character-chat-option" data-chat-role="fishmonger"><span class="character-portrait butcher-portrait">G</span><b>Greta Vance · Fishmonger</b><span class="chat-key">E</span></button>
   <button class="character-chat-option" data-chat-role="shipwright"><span class="character-portrait mechanic-portrait">B</span><b>Old Barnaby · Shipwright</b><span class="chat-key">E</span></button>
+  <button class="character-chat-option" id="storyCharacterChat" data-chat-role="" hidden><span class="character-portrait" id="storyCharacterInitial"></span><b id="storyCharacterName"></b><span class="chat-key">E</span></button>
 </div>
 <div class="dock-buildings hud" id="dockBuildings" hidden aria-label="Dockside buildings">
   <button class="building-option" id="serviceStorage"><span class="building-icon">▤</span><span>My Storage</span></button>
@@ -464,8 +474,10 @@ const relicStops=[
 ];
 const siteStop=checkpoints[8];
 const grounds=[[879,621],[600,180],[795,420],[1050,830],[1300,400],[700,900],[300,800],[1000,1060],[1450,700],[160,400],[900,180],[1500,1100],[430,150],[1180,170],[1510,300],[420,520],[1180,590],[520,1080],[1250,1050],[1510,850], [250,180],[750,300],[1150,350],[1450,500],[250,650],[950,700],[700,1150],[1350,1150], [60,1160],[1410,60],[60,910],[610,660],[60,60],[310,1160],[1260,810],[60,710],[510,860],[610,460],[760,60],[210,1010],[1010,460],[60,260],[360,360],[860,960],[1010,60],[860,1160],[1360,210],[110,560],[460,710],[360,960]].map((p,i)=>{
-  let [x,y]=expandedSurveyPoint(p);return {id:i,x,y,family:i,name:['Bellfin grounds','North shoal','Archive shoal','East beds','South shoal','West beds','Farwest shoal','Northern banks','Outer reef','Eastern banks','Drift beds','Southern reaches','Northwest shoal','Northern drift','Outer banks','West reef','Middle shoal','Southwest beds','South banks','Southeast reef','Far north banks','Upper channel','Eastern drift','Outer shoals','West channel','Central beds','Southwest reach','Far south banks','Far west passage','Northern shoals','Highwater channel','Reedwater beds','Western shelf','Outer northern reach','Glasswater reef','South channel','Longwater shoal','Deepwater passage','Northern open water','Westward drift','Eastern shelf','Fogbank grounds','Far eastern reef','Southern drift','Blackwater shoal','Iceward channel','Tidefall grounds','Western banks','Midsea reach','Southern outer shoal'][i]}
+  let [x,y]=expandedSurveyPoint(p);return {id:i,x,y,family:i%15,name:['Bellfin grounds','North shoal','Archive shoal','East beds','South shoal','West beds','Farwest shoal','Northern banks','Outer reef','Eastern banks','Drift beds','Southern reaches','Northwest shoal','Northern drift','Outer banks','West reef','Middle shoal','Southwest beds','South banks','Southeast reef','Far north banks','Upper channel','Eastern drift','Outer shoals','West channel','Central beds','Southwest reach','Far south banks','Far west passage','Northern shoals','Highwater channel','Reedwater beds','Western shelf','Outer northern reach','Glasswater reef','South channel','Longwater shoal','Deepwater passage','Northern open water','Westward drift','Eastern shelf','Fogbank grounds','Far eastern reef','Southern drift','Blackwater shoal','Iceward channel','Tidefall grounds','Western banks','Midsea reach','Southern outer shoal'][i]}
 });
+const relicGroundIds=[2,11,21,32,43];
+function activeRelicGround(){return s.chapter===2&&(s.relics||0)<5?grounds[relicGroundIds[s.relics||0]]:null}
 function randomFishStock(){return 1+Math.floor(Math.random()*10)}
 function freshFishingAreas(){return grounds.map(()=>({stock:randomFishStock(),depletedDay:null}))}
 function normalizeFishingAreas(){
@@ -640,9 +652,9 @@ function nearGround(){return grounds.map(g=>({g,d:dist(s,g)})).sort((a,b)=>a.d-b
 function nearSite(){let relic=relicStops[Math.min(s.relics||0,relicStops.length-1)];return {i:relic.stop,site:relic,d:dist(s,relic.stop)}}
 function nearestVillager(){let nearest={person:null,d:Infinity};for(let person of characterAnchors){if(person.portId!==s.dockedPort)continue;let d=Math.hypot(s.x-person.px,s.y-person.pz);if(d<nearest.d)nearest={person,d}}return nearest}
 function atPort(){if(isDocked())return true;let near=nearestPort();return near.d<40||Math.hypot(s.x-berthFor(near.i).x,s.y-berthFor(near.i).y)<52}
-function currentAction(){if(s.chapter===0&&atPort())return 'brief';if(s.chapter===1&&nearGround().d<115&&!s.token)return 'survey';if(s.chapter===2&&nearSite().d<40)return 'site';if(s.chapter===3&&atPort())return 'finish';if(isDocked()&&nearestVillager().d<120)return 'villager';if(nearGround().d<115)return s.fishingAreas[nearGround().g.id]?.stock>0?'fish':'dry';if(nearStop().d<24)return 'checkpoint';return 'none'}
+function currentAction(){if(s.chapter===0&&atPort())return 'brief';if(s.chapter===1&&nearGround().d<115&&!s.token)return 'survey';if(s.chapter===2&&activeRelicGround()&&dist(s,activeRelicGround())<115)return s.fishingAreas[activeRelicGround().id]?.stock>0?'fish':'dry';if(s.chapter===3&&atPort())return 'finish';if(isDocked()&&nearestVillager().d<120)return 'villager';if(nearGround().d<115)return s.fishingAreas[nearGround().g.id]?.stock>0?'fish':'dry';if(nearStop().d<24)return 'checkpoint';return 'none'}
 const quests=[['The Shallow Debt','You are Vance, newly arrived in the Skerries. Dock at Barrow’s End and speak with Mayor Thomas Finch.','Reach Barrow’s End'],['An Oddity in the Shallows','The Curio Dealer pays well for aberrant fish. Catch the Bellfin that stirs beneath the strange pulse.','Catch the signal Bellfin'],['The Whispering Archipelago','Follow the bearing and recover five brass pieces from distinct regions. Relics recovered: '+(s.relics||0)+' / 5.','Recover the next brass piece'],['A Song Beneath the Shelf','Bring all five pieces to port. The Curio Dealer knows what the vanished expedition awakened.','Return to a harbor']];
-function updateUI(){if(isDocked()&&modal==='')grantHasteFromShipwright();updateAnchorUI();let q=quests[Math.min(s.chapter,3)];$('day').textContent='Day '+String(s.day).padStart(2,'0');let phase=s.time>.78||s.time<.12?'Night':s.time>.62?'Dusk':s.time<.38?'Morning':'Afternoon';$('phase').textContent=phase;$('timeFill').style.width=(s.time*100)+'%';$('money').textContent='₹ '+s.money;$('hull').textContent=Math.round(s.hull)+'%';$('chapter').textContent=s.chapter>=4?'The Deepening Tide':'Chapter '+['I','I','II','III'][s.chapter];$('questTitle').textContent=s.chapter>=4?(s.ending||'The Whispering Archipelago'):q[0];$('questText').textContent=s.chapter>=4?'The five relics have revealed the truth beneath the Skerries.':s.chapter===2?'Follow the bearing to '+nearSite().site.name+' and recover a brass piece. Relics recovered: '+(s.relics||0)+' / 5.':q[1];$('questProgress').textContent=s.chapter>=4?'✓ Story ending reached':s.chapter===2?((s.relics||0)+' / 5 brass pieces'):q[2];$('capacity').textContent=s.cargo.length+' / '+holdCapacity();let counts={};s.cargo.forEach(i=>{if(fishTypes[i])counts[i]=(counts[i]||0)+1});$('cargoList').textContent=Object.keys(counts).length?Object.entries(counts).map(([i,n])=>n+' × '+fishTypes[i].name).join(' · '):'Empty hold';let a=currentAction();$('actionBtn').textContent=({brief:'Speak to Mayor Finch · E',survey:'Cast for Bellfin · E',site:'Recover brass piece · E',finish:'Speak with the Curio Dealer · E',fish:'Cast line · E',dry:'Fishing area depleted',none:'Interact · E'})[a];$('dockBtn').disabled=!atPort();$('hint').textContent=isDocked()?'Choose a building beside the quay.':atPort()?'Dock at the settlement to visit its buildings.':a==='site'?'The expedition relic is within reach.':nearGround().d<115?(s.fishingAreas[nearGround().g.id]?.stock>0?'Fishing ground in range. Cast your line.':'This fishing area is depleted.'):'Steer toward marked grounds or a harbor.';$('region').textContent=s.x>1450?'The Outer Skerries':s.y>1000?'Southern Sound':'The Skerries';$('coords').textContent='N '+Math.round((H-s.y)/10)+' · E '+Math.round(s.x/10);updateHud(a,q)}
+function updateUI(){if(isDocked()&&modal==='')grantHasteFromShipwright();updateAnchorUI();let q=quests[Math.min(s.chapter,3)];$('day').textContent='Day '+String(s.day).padStart(2,'0');let phase=s.time>.78||s.time<.12?'Night':s.time>.62?'Dusk':s.time<.38?'Morning':'Afternoon';$('phase').textContent=phase;$('timeFill').style.width=(s.time*100)+'%';$('money').textContent='₹ '+s.money;$('hull').textContent=Math.round(s.hull)+'%';$('chapter').textContent=s.chapter>=4?'The Deepening Tide':'Chapter '+['I','I','II','III'][s.chapter];$('questTitle').textContent=s.chapter>=4?(s.ending||'The Whispering Archipelago'):q[0];$('questText').textContent=s.chapter>=4?'The five relics have revealed the truth beneath the Skerries.':s.chapter===2?'Fish at the glowing '+activeRelicGround()?.name+' to recover a brass piece. Relics recovered: '+(s.relics||0)+' / 5.':q[1];$('questProgress').textContent=s.chapter>=4?'✓ Story ending reached':s.chapter===2?((s.relics||0)+' / 5 brass pieces'):q[2];$('capacity').textContent=s.cargo.length+' / '+holdCapacity();let counts={};s.cargo.forEach(i=>{if(fishTypes[i])counts[i]=(counts[i]||0)+1});$('cargoList').textContent=Object.keys(counts).length?Object.entries(counts).map(([i,n])=>n+' × '+fishTypes[i].name).join(' · '):'Empty hold';let a=currentAction();$('actionBtn').textContent=({brief:'Speak to Mayor Finch · E',survey:'Cast for Bellfin · E',site:'Recover brass piece · E',finish:'Speak with the Curio Dealer · E',fish:'Cast line · E',dry:'Fishing area depleted',none:'Interact · E'})[a];$('dockBtn').disabled=!atPort();$('hint').textContent=isDocked()?'Choose a building beside the quay.':atPort()?'Dock at the settlement to visit its buildings.':a==='site'?'The expedition relic is within reach.':nearGround().d<115?(s.fishingAreas[nearGround().g.id]?.stock>0?'Fishing ground in range. Cast your line.':'This fishing area is depleted.'):'Steer toward marked grounds or a harbor.';$('region').textContent=s.x>1450?'The Outer Skerries':s.y>1000?'Southern Sound':'The Skerries';$('coords').textContent='N '+Math.round((H-s.y)/10)+' · E '+Math.round(s.x/10);updateHud(a,q)}
 function openDialog(kind,html){$('characterScene').hidden=true;setVesselMenu(false);setAnchorMenu(false);modal=kind;waypoint=null;keys.clear();$('dialog').innerHTML=html;$('overlay').classList.add('open');let b=$('dialog').querySelector('button');if(b)b.focus()}
 function splitDialogueBeats(text){let protectedText=String(text).replace(/\b(?:BROTHER\s+GALLOW|DR\.\s+ARIS\s+THORNE|GRETA|FINCH|BARNABY|SILAS|MATRON|GALLOW|THORNE|MAEVE|VANCE)(?:\s*\([^)]*\))?:\s*/gi,'').replace(/\bMr\.\s/g,'Mr\u0000');return protectedText.split(/(?<=[.!?])\s+|(?<=\))\s+/).map(part=>part.replace(/\u0000/g,'. ').trim()).filter(Boolean)}
 function renderCharacterBeat(){if(!characterSequence)return;$('characterLine').textContent=characterSequence.beats[characterSequence.index];if(characterSequence.index<characterSequence.beats.length-1){$('characterActions').innerHTML='<button class="primary" onclick="advanceCharacterBeat()">Next line</button>'}else{$('characterActions').innerHTML=characterSequence.actions||'<button class="primary" onclick="closeDialog()">Continue</button>'}let b=$('characterActions').querySelector('button');if(b)b.focus()}
@@ -737,18 +749,18 @@ function chooseEnding(ending){if(ending==='dredged'&&(s.lore||0)<6){toast('The D
 
 function saveCheckpoint(cp){s.checkpoint=cp.id;if(save(true))toast(cp.name+' · Checkpoint saved.')}
 function acceptBrief(){s.chapter=1;log('Mayor Finch offered Vance work to repay Barrow’s End. The Curio Dealer is buying aberrations.');closeDialog();save()}
-function takeLedger(){s.relics=(s.relics||0)+1;let site=nearSite().site;log('Recovered brass piece '+s.relics+' of 5 at '+site.name+'.');if(s.relics>=5){s.chapter=3;log('All five brass pieces are assembled. Return to port and face the truth.')}closeDialog();save()}
+function takeLedger(){let target=activeRelicGround();closeDialog();toast(target?'A relic signal is glowing at '+target.name+'. Fish there to recover the brass piece.':'The relic signal will appear over a fishing ground when the search begins.');updateUI()}
 function fishArt(type,className=''){let fish=fishTypes[type];if(fish?.image)return '<img class="'+className+'" src="'+fish.image+'" alt="'+fish.name+'">';return '<svg class="'+className+'" viewBox="0 0 32 20" role="img" aria-label="'+(fish?.name||'Fish')+'"><path fill="#d4bb86" d="M1 3l8 5Q19 -1 30 10 19 21 9 12l-8 5 3-7z"/></svg>'}
 function isMutatedFish(type){return type>=4&&(type-4)%3!==0}
 function startFishing(quest){
   if(s.cargo.length>=holdCapacity()){toast('Hold full. Sell your catch at a harbor.');return}
-  normalizeFishingAreas();let ground=nearGround().g,area=s.fishingAreas[ground.id];save(true);
+  normalizeFishingAreas();let relicGround=activeRelicGround(),ground=!quest&&relicGround&&dist(s,relicGround)<115?relicGround:nearGround().g,area=s.fishingAreas[ground.id];save(true);
   if(!area||area.stock<=0){let wait=Math.max(1,(area?.depletedDay||s.day)+2-s.day);toast('This fishing area is depleted. Fish return in '+wait+' day'+(wait===1?'':'s')+'.');return}
   let first=4+ground.family*3,night=s.time<.2||s.time>.76,mutationChance=night?.5:.1,roll=Math.random(),type=quest?1:roll<mutationChance?first+1+Math.floor(Math.random()*2):first;
-  fishing={pos:0,dir:1,zone:25+Math.random()*35,span:quest?24:(equippedItem('rod')?.span||18),quest,ground:ground.name,areaId:ground.id,type};
-  let label=quest?'Trace the signal · '+area.stock+' fish in area':ground.name+' · '+area.stock+' fish available';
-  openDialog('fish',dialogHead('Fishing line',label)+'<div class="fish-preview fishing-shadow">'+fishArt(fishing.type)+'</div><div class="fish-track"><div class="zone" id="zone"></div><div class="needle" id="needle"></div></div><div class="actions"><button class="primary" onclick="reel()">Reel in · Space</button>'+closeButton()+'</div>');
-  $('zone').style.left=fishing.zone+'%';$('zone').style.width=fishing.span+'%'
+  fishing={pos:0,dir:1,zone:25+Math.random()*35,span:quest?24:(equippedItem('rod')?.span||18),quest,relic:!quest&&s.chapter===2&&relicGround?.id===ground.id,ground:ground.name,areaId:ground.id,type};
+  let label=quest?'Trace the signal · '+area.stock+' fish in area':fishing.relic?'Relic signal · '+ground.name+' · '+area.stock+' fish available':ground.name+' · '+area.stock+' fish available';
+  openDialog('fish',dialogHead('Fishing line',label)+'<div class="fish-gauge"><svg viewBox="0 0 220 220" aria-label="Circular fishing timing gauge"><circle class="fish-dial-base" cx="110" cy="110" r="84"/><circle class="fish-dial-zone" id="zone" cx="110" cy="110" r="84" transform="rotate(-90 110 110)"/><g id="needle" transform="rotate(0 110 110)"><line class="fish-needle" x1="110" y1="110" x2="110" y2="22"/><circle class="fish-needle-tip" cx="110" cy="22" r="6"/><circle class="fish-dial-center" cx="110" cy="110" r="7"/></g></svg><div class="fish-dial-silhouette" aria-hidden="true">'+fishArt(fishing.type,'fish-caught-silhouette')+'</div></div>'+(fishing.relic?'<img class="relic-fishing-preview" src="assets/broken-compass-relic.png" alt="Broken compass relic in this fishing ground">':'')+'<div class="actions"><button class="primary" onclick="reel()">Reel in · Space</button>'+closeButton()+'</div>');
+  let circumference=2*Math.PI*84;$('zone').style.strokeDasharray=(circumference*fishing.span/100)+' '+circumference;$('zone').style.strokeDashoffset=-(circumference*fishing.zone/100)
 }
 function reel(){
   if(!fishing)return;let f=fishing,success=f.pos>=f.zone&&f.pos<=f.zone+f.span;closeDialog();
@@ -757,9 +769,10 @@ function reel(){
     if(!area||area.stock<=0){toast('This fishing area is depleted.');updateUI();return}
     area.stock--;if(area.stock===0)area.depletedDay=s.day;
     s.cargo.push(type);s.catchLog.push({type,ground:f.ground,day:s.day,time:s.time,mutated,story:!!f.quest});s.catchLog=s.catchLog.slice(-300);
-    if(f.quest){s.chapter=2;s.token=true;s.toothedFish=true;log('The three-eyed Bellfin’s strange scales point toward Hollow Reach and the lost expedition.')}
+    if(f.quest){s.chapter=2;s.token=true;s.toothedFish=true;log('The three-eyed Bellfin’s strange scales point toward the glowing relic fishing grounds.')}
+    else if(f.relic){s.relics=(s.relics||0)+1;log('Recovered brass piece '+s.relics+' of 5 at '+f.ground+'.');if(s.relics>=5){s.chapter=3;log('All five brass pieces are assembled. Return to port and face the truth.')}}
     else log('Caught a '+fishTypes[type].name+'.');
-    toast('Caught a '+fishTypes[type].name+'! · '+area.stock+' left in area');sound(740);save(true)
+    toast(f.relic?'Caught a '+fishTypes[type].name+' and recovered brass piece '+s.relics+' of 5!':'Caught a '+fishTypes[type].name+'! · '+area.stock+' left in area');sound(740);save(true)
   }else{toast('The fish slipped away. Cast again.');sound(210)}
   updateUI()
 }
@@ -775,7 +788,7 @@ function openStorage(){
    let slots=Array.from({length:36},()=>'<span></span>').join('');
   openDialog('storage',dialogHead('My Storage','The harbor locker')+'<p>Spare gear and supplies are stored here.</p><div class="storage-dialog-grid" aria-label="Empty storage grid">'+slots+'</div><div class="actions"><button class="secondary" onclick="closeDialog();setCargoMenu(true)">Open vessel cargo</button>'+closeButton()+'</div>')
 }
-function talkToVillager(role){if(!isDocked()||s.dockedPort!==homeStopId)return;if(role==='mayor'){showMayorConversation();return}if(role==='fishmonger'){showGretaConversation();return}if(role==='shipwright')showBarnabyConversation()}
+function talkToVillager(role){if(!isDocked())return;if(s.dockedPort===homeStopId){if(role==='mayor'){showMayorConversation();return}if(role==='fishmonger'){showGretaConversation();return}if(role==='shipwright')showBarnabyConversation();return}let index=relicStops.findIndex(site=>site.stop.id===s.dockedPort&&site.role===role);if(index<0)return;if(index===Math.min(s.relics||0,relicStops.length-1)){showRelicConversation();return}let site=relicStops[index];openCharacterConversation(site.speaker,site.role,site.line,'<button class="primary" onclick="closeDialog()">Leave</button>')}
 function restCrew(){if(!isDocked())return;s.panic=0;haste.charge=1;haste.delay=0;s.time+=8/24;while(s.time>=1){s.time-=1;s.day++}if(modal)closeDialog();save(true);updateUI();harbor();toast('Rested for 8 hours.')}
 function vesselPreview(level){
   let hull=[58,72,88,104][level],bridge=[10,15,20,24][level],x=66;
@@ -833,7 +846,8 @@ function journal(){
   let recent=entries.slice(-7).reverse().map(e=>{let type=Number(e.type),mutated=e.mutated||e.story||isMutatedFish(type),when='Day '+(e.day||'?')+(e.ground?' · '+e.ground:'');return '<div class="journal-catch">'+fishArt(type)+'<span><b>'+fishTypes[type]?.name+'</b><small>'+when+'<br>'+(e.story?'Three-eyed signal mutation':mutated?'Aberrant mutation recorded':'No mutation observed')+'</small></span>'+(mutated?'<em>Mutated</em>':'')+'</div>'}).join('')||'<div class="journal-note">Your next catch will be recorded here with its location and any mutation.</div>';
   let debts='<div class="journal-stat"><b>Debt</b><strong>₹ '+(s.debt||0)+'</strong><b>Lore</b><strong>'+(s.lore||0)+' / 6</strong></div>';
   let inquiry=s.chapter<4?'<div class="journal-note"><b>Current inquiry · '+q[0]+'</b><br>'+q[1]+'</div>':'<div class="journal-note"><b>At the trench</b><br>All five navigational pieces are assembled. The Curio Dealer’s account waits at the Abyssal Trench.</div>';
-  let content='<div class="journal-book"><div class="journal-book-head"><strong>FIELD NOTES · PAGE '+Math.max(1,entries.length)+'</strong><span>DISCOVERED: '+counts.size+' FISH · '+mutations+' MUTATIONS</span></div><div class="journal-spread"><section class="journal-page"><h2>Vance’s Catch Ledger</h2><p>Every fish brought aboard is noted here. Aberrant forms are marked when their shape strays from the ordinary catch.</p>'+debts+'<h3>Recorded species</h3><div class="journal-catches">'+discovered+'</div>'+inquiry+'</section><section class="journal-page"><h2>Recent specimens</h2><h3>Catch & mutation record</h3><div class="journal-catches">'+recent+'</div><p>Mutation sightings rise in strange waters and at night. Story-critical catches are marked separately.</p><h3>People of the Skerries</h3><p>Mayor Thomas Finch keeps Barrow’s End’s debt; Greta Vance buys the catch; Old Barnaby repairs the boat. Silas seeks five brass pieces. Maeve carries rare gear between ports. The Blind Matron watches the Bleached Skerries, Brother Gallow tends the Sinking Fen, and Dr. Aris Thorne survives near the Iron Shelf.</p></section></div><div class="journal-book-foot"><span>THE DEEPENING TIDE · BELLWATER SURVEY</span><button class="secondary" onclick="closeDialog()">Close journal</button></div></div>';
+  let relicLedger='<div class="relic-ledger"><img src="assets/broken-compass-relic.png" alt="Broken compass relic"><span><b>Broken Compass Relic</b>Brass pieces recovered: '+Math.min(5,s.relics||0)+' / 5</span></div>';
+  let content='<div class="journal-book"><div class="journal-book-head"><strong>FIELD NOTES · PAGE '+Math.max(1,entries.length)+'</strong><span>DISCOVERED: '+counts.size+' FISH · '+mutations+' MUTATIONS</span></div><div class="journal-spread"><section class="journal-page"><h2>Vance’s Catch Ledger</h2><p>Every fish brought aboard is noted here. Aberrant forms are marked when their shape strays from the ordinary catch.</p>'+debts+relicLedger+'<h3>Recorded species</h3><div class="journal-catches">'+discovered+'</div>'+inquiry+'</section><section class="journal-page"><h2>Recent specimens</h2><h3>Catch & mutation record</h3><div class="journal-catches">'+recent+'</div><p>Mutation sightings rise in strange waters and at night. Story-critical catches are marked separately.</p><h3>People of the Skerries</h3><p>Mayor Thomas Finch keeps Barrow’s End’s debt; Greta Vance buys the catch; Old Barnaby repairs the boat. Silas seeks five brass pieces. Maeve carries rare gear between ports. The Blind Matron watches the Bleached Skerries, Brother Gallow tends the Sinking Fen, and Dr. Aris Thorne survives near the Iron Shelf.</p></section></div><div class="journal-book-foot"><span>THE DEEPENING TIDE · BELLWATER SURVEY</span><button class="secondary" onclick="closeDialog()">Close journal</button></div></div>';
   openDialog('journal',content)
 }
 function help(){openDialog('help',dialogHead('Captain’s guide','How to sail')+'<p>Use W/S or up/down to sail forward or reverse. Use the anchor tab near a harbor to stop and dock. Raise the anchor there to sail again. Hold Shift while sailing forward for Haste, or hold the Haste button. Old Barnaby grants Haste in a short dialogue on Day 10; then hold Shift while sailing forward. It recharges after a short delay. A/D or left/right turn the boat. Drag the scene to orbit, scroll to zoom, and press C to reset the camera. Click open water to sail toward it. Approach a gold ring and press E to cast. Stop the marker in the green zone to catch a fish.</p><p>Visit a harbor to sell fish, repair damage, and open the Dry Dock for vessel upgrades. Press F for services. Black dots on the map are save stops. Stop your ship on a dot to save automatically. Follow the current inquiry to uncover the story.</p><p>Night, dense fog, Haste, and collisions raise panic. Rest at a harbor to calm the crew. High panic distorts the scene and reveals phantom shapes. Collisions with islands damage your hull. A disabled boat is towed to harbor.</p><div class="shoprow"><span>Sound effects</span><button class="ghost" onclick="toggleSound()">'+(audioOn?'On':'Off')+'</button></div><div class="actions">'+closeButton()+'</div>')}
@@ -992,7 +1006,11 @@ function equipmentArtwork(kind,id){
 let cargoSignature='';
 function updateHud(action,q){
   $('contextCard').hidden=isDocked()||(atPort()&&action!=='brief'&&action!=='finish');
-  $('characterChat').hidden=!isDocked()||s.dockedPort!==homeStopId||modal!=='';
+  let dockStoryCharacter=isDocked()?relicStops.find(site=>site.stop.id===s.dockedPort):null;
+  $('characterChat').hidden=!isDocked()||modal!==''||s.dockedPort!==homeStopId&&!dockStoryCharacter;
+  for(let button of document.querySelectorAll('#characterChat [data-chat-role]:not(#storyCharacterChat)'))button.hidden=s.dockedPort!==homeStopId;
+  $('storyCharacterChat').hidden=!dockStoryCharacter;
+  if(dockStoryCharacter){$('storyCharacterChat').dataset.chatRole=dockStoryCharacter.role;$('storyCharacterInitial').textContent=dockStoryCharacter.speaker.trim()[0];$('storyCharacterName').textContent=dockStoryCharacter.speaker}
   $('actionMenuBtn').textContent=({brief:'Speak to Mayor Finch · E',survey:'Cast for Bellfin · E',site:'Recover brass piece · E',finish:'Face the Curio Dealer · E',villager:'Talk to villager · E',fish:'Start fishing · E',checkpoint:'Save checkpoint · E',none:'No interaction nearby'})[action];
   $('actionMenuBtn').disabled=action==='none';
   const minutes=Math.floor(s.time*1440)%1440,hr=Math.floor(minutes/60),min=minutes%60;
@@ -1061,7 +1079,7 @@ chartArt.src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQ
 let chartState=null,chartMarkers=[],chartMarkerMode=null;
 function openChart(){
   chartMarkerMode=null;
-  openDialog('chart','<div class="chart-view"><div class="chart-header"><div><div class="eyebrow">BELLWATER SURVEY · GRID CHART</div><h2>Navigation chart</h2></div><button class="secondary chart-close" onclick="closeDialog()">Close · Esc</button></div><div class="chart-layout"><div class="chart-map-column"><div class="chart-frame"><canvas id="chartCanvas" aria-label="Parchment navigation chart with green grid, named island groups, save stops and your ship"></canvas></div><div class="chart-footer"><div class="chart-legend"><span>▲ Ship</span><span>● Save stop</span><span>✦ Chart marker</span><span>Island groups</span></div><div class="chart-buttons"><button class="ghost" id="chartOut" aria-label="Zoom out">−</button><button class="ghost" id="chartIn" aria-label="Zoom in">+</button><button class="ghost" id="chartReset">Full chart</button><button class="ghost" id="chartDetails" aria-pressed="false">Details</button></div></div><div class="chart-coords" id="chartCoords"></div></div><aside class="chart-marker-tools"><button class="chart-tool" id="chartPlace"><span>✣</span>Place Marker</button><button class="chart-tool" id="chartRemove"><span>⌖</span>Remove Marker</button><button class="chart-tool" id="chartRemoveAll"><span>×</span>Remove All</button><button class="chart-tool" id="chartShip"><span>⊙</span>Recenter</button></aside></div></div>');
+  openDialog('chart','<div class="chart-view"><div class="chart-header"><div><div class="eyebrow">BELLWATER SURVEY · GRID CHART</div><h2>Navigation chart</h2></div><button class="secondary chart-close" onclick="closeDialog()">Close · Esc</button></div><div class="chart-layout"><div class="chart-map-column"><div class="chart-frame"><canvas id="chartCanvas" aria-label="Parchment navigation chart with green grid, named island groups, save stops and your ship"></canvas></div><div class="chart-footer"><div class="chart-legend"><span>▲ Ship</span><span>● Story character</span><span>◆ Active relic ground</span><span>✦ Chart marker</span><span>Island groups</span></div><div class="chart-buttons"><button class="ghost" id="chartOut" aria-label="Zoom out">−</button><button class="ghost" id="chartIn" aria-label="Zoom in">+</button><button class="ghost" id="chartReset">Full chart</button><button class="ghost" id="chartDetails" aria-pressed="false">Details</button></div></div><div class="chart-coords" id="chartCoords"></div></div><aside class="chart-marker-tools"><button class="chart-tool" id="chartPlace"><span>✣</span>Place Marker</button><button class="chart-tool" id="chartRemove"><span>⌖</span>Remove Marker</button><button class="chart-tool" id="chartRemoveAll"><span>×</span>Remove All</button><button class="chart-tool" id="chartShip"><span>⊙</span>Recenter</button></aside></div></div>');
   chartState={x:W/2,y:H/2,zoom:.82,drag:null,details:false,lastMove:false};
   const c=$('chartCanvas');
   $('chartDetails').onclick=()=>{chartState.details=!chartState.details;$('chartDetails').setAttribute('aria-pressed',String(chartState.details));drawChart()};
@@ -1156,11 +1174,20 @@ function drawChart(){
   function label(t,x,y){
     p.font='bold 12px Georgia,serif';p.textAlign='center';p.lineWidth=3;p.strokeStyle='#15282c';p.strokeText(t,x,y);p.fillStyle='#ead7ad';p.fillText(t,x,y)
   }
-  for(let cp of checkpoints){
+  for(const site of relicStops){
+    const cp=site.stop;
     let point=spreadPoint(cp.x,cp.y),x=X(point[0]),y=Y(point[1]);
-    p.fillStyle='#151713';p.beginPath();p.arc(x,y,Math.max(2,6*4.25*k),0,TAU);p.fill();
-    if(cp.id===s.checkpoint){p.strokeStyle='#e1bd75';p.lineWidth=1.6;p.beginPath();p.arc(x,y,Math.max(8,12*4.25*k),0,TAU);p.stroke()}
-    if(chartState.zoom>1.7)label(cp.port?cp.name:'Stop '+String(cp.id+1).padStart(2,'0'),x,y-12)
+    const dotRadius=Math.max(4,7*4.25*k);
+    p.fillStyle='#080b0a';p.strokeStyle='#f2e5c7';p.lineWidth=Math.max(1.5,2*k);
+    p.beginPath();p.arc(x,y,dotRadius,0,TAU);p.fill();p.stroke();
+    label(site.name,x,y-dotRadius-7)
+  }
+  const relicTarget=activeRelicGround();
+  if(relicTarget){
+    const point=spreadPoint(relicTarget.x,relicTarget.y),x=X(point[0]),y=Y(point[1]);
+    p.save();p.translate(x,y);p.rotate(Math.PI/4);p.fillStyle='#f3ce62';p.strokeStyle='#201b12';p.lineWidth=2;
+    p.beginPath();p.rect(-7,-7,14,14);p.fill();p.stroke();p.restore();
+    label('RELIC '+((s.relics||0)+1)+' · '+relicTarget.name,x,y-16)
   }
   for(const marker of chartMarkers){
     const point=spreadPoint(marker.x,marker.y),x=X(point[0]),y=Y(point[1]);p.fillStyle='#181d17';p.strokeStyle='#f0e2c2';p.lineWidth=2;
@@ -1180,7 +1207,7 @@ function drawChart(){
   p.beginPath();p.arc(0,0,11,0,TAU);p.fill();p.stroke();p.rotate(s.angle);
   p.fillStyle='#fff1ca';p.beginPath();p.moveTo(9,0);p.lineTo(-5,-5);p.lineTo(-2,0);p.lineTo(-5,5);p.closePath();p.fill();p.restore();
   label('Your ship',sx,sy-17);p.restore();
-  $('chartCoords').textContent='Ship position · N '+Math.round((H-s.y)/10)+' / E '+Math.round(s.x/10)+' · Black dots are save stops';
+  $('chartCoords').textContent='Ship position · N '+Math.round((H-s.y)/10)+' / E '+Math.round(s.x/10)+' · Black dots mark story characters';
 }
 
 window.addEventListener('resize',()=>{if(modal==='chart')drawChart()});
@@ -2410,6 +2437,17 @@ for(let cp of checkpoints.filter(p=>p.port))addLabel(cp.name,cp.x,14,cp.y,'port-
 addLabel('Hollow Reach',siteStop.x,14,siteStop.y,'port-label');
 const groundRipples=[];
 for(let g of grounds){let el=document.createElement('div');el.className='ground-ripple';el.innerHTML='<svg viewBox="0 0 190 72" aria-hidden="true"><ellipse class="water-ring ring-a" cx="95" cy="36" rx="78" ry="23"/><ellipse class="water-ring ring-b" cx="95" cy="36" rx="61" ry="18"/><ellipse class="water-ring ring-c" cx="95" cy="36" rx="43" ry="12"/><circle class="foam-speck" cx="38" cy="34" r="2"/><circle class="foam-speck" cx="146" cy="41" r="2.5"/><circle class="foam-speck" cx="126" cy="18" r="1.7"/><circle class="foam-speck" cx="54" cy="49" r="1.5"/></svg>';labelLayer.appendChild(el);el.style.display='none';groundRipples.push({el,g,p:[g.x,1.5,g.y]})}
+const fishGroundShadows=grounds.map(g=>{
+  let first=4+g.family*3,fish=[];
+  for(let i=0;i<3;i++){
+    let type=first+i,art=fishTypes[type]?.image;if(!art)continue;
+    let angle=i*TAU/3+.35,range=16+i*4,el=document.createElement('img');
+    el.className='fish-ground-shadow';el.src=art;el.alt='';el.draggable=false;labelLayer.appendChild(el);
+    fish.push({el,x:g.x+Math.cos(angle)*range,z:g.y+Math.sin(angle)*range})
+  }
+  return {g,fish}
+});
+const relicGroundMarker=document.createElement('div');relicGroundMarker.className='relic-ripple';relicGroundMarker.textContent='✦ RELIC';labelLayer.appendChild(relicGroundMarker);relicGroundMarker.style.display='none';
 function project(p){
   let v=V.sub(p,eye),z=V.dot(v,forward);if(z<12||z>1200)return null;
   let f=Math.tan(FOV/2),x=V.dot(v,right)/(z*f*width/height),y=V.dot(v,up)/(z*f);
@@ -2549,42 +2587,20 @@ function render3D(t,dt){
     }
   }else for(let el of Object.values(serviceElements))el.style.display='none';
   for(let r of groundRipples){let stocked=s.fishingAreas[r.g.id]?.stock>0,near=stocked&&Math.hypot(s.x-r.p[0],s.y-r.p[2])<360,p=near?project(r.p):null;r.el.style.display=p&&p[2]<850?'block':'none';if(p){r.el.style.left=p[0]+'px';r.el.style.top=p[1]+'px'}}
+  for(let group of fishGroundShadows){let stocked=s.fishingAreas[group.g.id]?.stock>0;for(let shadow of group.fish){let near=stocked&&Math.hypot(s.x-shadow.x,s.y-shadow.z)<390,p=near?project([shadow.x,.25,shadow.z]):null;shadow.el.style.display=p&&p[2]<850?'block':'none';if(p){shadow.el.style.left=p[0]+'px';shadow.el.style.top=p[1]+'px';let size=Math.max(28,Math.min(70,720/p[2]));shadow.el.style.width=size+'px';shadow.el.style.height=(size*.58)+'px'}}}
+  let relicGround=activeRelicGround(),relicPoint=relicGround?project([relicGround.x,1.8,relicGround.y]):null;relicGroundMarker.style.display=relicPoint&&relicPoint[2]<1600?'grid':'none';if(relicPoint){relicGroundMarker.style.left=relicPoint[0]+'px';relicGroundMarker.style.top=relicPoint[1]+'px'}
 }
 function landHit(x,y){
   if(checkpoints.some(cp=>Math.hypot(x-cp.x,y-cp.y)<24))return false;
   return islands.some(i=>Math.abs(x-i.x)<=i.rx&&Math.abs(y-i.y)<=i.ry&&inPoly(x,y,i.poly))
 }
-function boatBlocked(x,z,angle){
-  const halfLength=[34,44,54,66][shipTier()]*vesselScale*.5+2;
-  const halfBeam=[12,15,18,22][shipTier()]*vesselScale*.5+1.5;
-  const c=Math.cos(angle),sn=Math.sin(angle);
-  for(let along of [-1,-.5,0,.5,1])for(let across of [-1,0,1]){
-    let px=x+c*halfLength*along-sn*halfBeam*across,pz=z+sn*halfLength*along+c*halfBeam*across;
-    if(landHit(px,pz))return true;
-  }
-  for(let rock of collisionObstacles){
-    let dx=rock.x-x,dz=rock.z-z,along=dx*c+dz*sn,across=-dx*sn+dz*c;
-    let nearAlong=Math.max(-halfLength,Math.min(halfLength,along)),nearAcross=Math.max(-halfBeam,Math.min(halfBeam,across));
-    if((along-nearAlong)**2+(across-nearAcross)**2<rock.r*rock.r)return true;
-  }
-  return false;
-}
-function boatHitsDock(x,z,angle){
-  const halfLength=[34,44,54,66][shipTier()]*vesselScale*.5+2;
-  const halfBeam=[12,15,18,22][shipTier()]*vesselScale*.5+1.5;
-  const c=Math.cos(angle),sn=Math.sin(angle);
-  for(let dock of dockColliders){
-    let dx=x-dock.x,dz=z-dock.z,cd=Math.cos(angle-dock.angle),sd=Math.sin(angle-dock.angle);
-    let u=dx*Math.cos(dock.angle)+dz*Math.sin(dock.angle),v=-dx*Math.sin(dock.angle)+dz*Math.cos(dock.angle);
-    let along=dx*c+dz*sn,across=-dx*sn+dz*c;
-    if(Math.abs(u)<=dock.halfLength+halfLength*Math.abs(cd)+halfBeam*Math.abs(sd)&&
-       Math.abs(v)<=dock.halfBeam+halfLength*Math.abs(sd)+halfBeam*Math.abs(cd)&&
-       Math.abs(along)<=halfLength+dock.halfLength*Math.abs(cd)+dock.halfBeam*Math.abs(sd)&&
-       Math.abs(across)<=halfBeam+dock.halfLength*Math.abs(sd)+dock.halfBeam*Math.abs(cd))return true;
-  }
-  return false;
-}
-function cameraTerrainHeight(x,z){
+function boatHalfExtents(){return {length:[34,44,54,66][shipTier()]*vesselScale*.5+2,beam:[12,15,18,22][shipTier()]*vesselScale*.5+1.5}}
+function boatSamples(x,z,angle){let {length,beam}=boatHalfExtents(),c=Math.cos(angle),sn=Math.sin(angle),out=[];for(let along of [-1,-.5,0,.5,1])for(let across of [-1,0,1])out.push([x+c*length*along-sn*beam*across,z+sn*length*along+c*beam*across]);return out}
+function boatLandDepth(x,z,angle){let depth=0;for(let [px,pz] of boatSamples(x,z,angle)){if(checkpoints.some(cp=>Math.hypot(px-cp.x,pz-cp.y)<24))continue;for(let island of islands){if(Math.abs(px-island.x)>island.rx||Math.abs(pz-island.y)>island.ry||!inPoly(px,pz,island.poly))continue;depth=Math.max(depth,edgeDistance(px,pz,island.poly))}}return depth}
+function boatRockDepth(x,z,angle){let {length,beam}=boatHalfExtents(),c=Math.cos(angle),sn=Math.sin(angle),depth=0;for(let rock of collisionObstacles){let dx=rock.x-x,dz=rock.z-z,along=dx*c+dz*sn,across=-dx*sn+dz*c,nearAlong=Math.max(-length,Math.min(length,along)),nearAcross=Math.max(-beam,Math.min(beam,across));depth=Math.max(depth,rock.r-Math.hypot(along-nearAlong,across-nearAcross))}return Math.max(0,depth)}
+function boatDockDepth(x,z,angle){let {length,beam}=boatHalfExtents(),c=Math.cos(angle),sn=Math.sin(angle),depth=0;for(let dock of dockColliders){let dx=x-dock.x,dz=z-dock.z,cd=Math.cos(angle-dock.angle),sd=Math.sin(angle-dock.angle),u=dx*Math.cos(dock.angle)+dz*Math.sin(dock.angle),v=-dx*Math.sin(dock.angle)+dz*Math.cos(dock.angle),along=dx*c+dz*sn,across=-dx*sn+dz*c;let overlaps=[dock.halfLength+length*Math.abs(cd)+beam*Math.abs(sd)-Math.abs(u),dock.halfBeam+length*Math.abs(sd)+beam*Math.abs(cd)-Math.abs(v),length+dock.halfLength*Math.abs(cd)+dock.halfBeam*Math.abs(sd)-Math.abs(along),beam+dock.halfLength*Math.abs(sd)+dock.halfBeam*Math.abs(cd)-Math.abs(across)];if(overlaps.every(value=>value>0))depth=Math.max(depth,Math.min(...overlaps))}return depth}
+function boatBlocked(x,z,angle){return boatLandDepth(x,z,angle)>.01||boatRockDepth(x,z,angle)>.01}
+function boatHitsDock(x,z,angle){return boatDockDepth(x,z,angle)>.01}function cameraTerrainHeight(x,z){
   let top=-Infinity;
   for(let island of islands){
     if(Math.abs(x-island.x)>island.rx||Math.abs(z-island.y)>island.ry||!inPoly(x,z,island.poly))continue;
@@ -2703,11 +2719,11 @@ function updateHelm(dt){
     let nx=Math.max(30,Math.min(W-30,s.x+dx)),ny=Math.max(30,Math.min(H-30,s.y+dz));
     // Check along the movement segment so fast ships cannot cross narrow shores.
     let steps=Math.max(1,Math.ceil(Math.hypot(nx-s.x,ny-s.y)/4)),blocked=false,blockedByDock=false;
-    let ox=s.x,oy=s.y;
+    let ox=s.x,oy=s.y,startDockDepth=boatDockDepth(s.x,s.y,s.angle),startLandDepth=boatLandDepth(s.x,s.y,s.angle),startRockDepth=boatRockDepth(s.x,s.y,s.angle);
     for(let i=1;i<=steps;i++){
       let x=ox+(nx-ox)*i/steps,y=oy+(ny-oy)*i/steps;
-      if(boatHitsDock(x,y,s.angle)){blocked=true;blockedByDock=true;break}if(boatBlocked(x,y,s.angle)){blocked=true;break}
-      s.x=x;s.y=y;
+      let dockDepth=boatDockDepth(x,y,s.angle),landDepth=boatLandDepth(x,y,s.angle),rockDepth=boatRockDepth(x,y,s.angle);if(dockDepth>.01&&!(startDockDepth>.01&&dockDepth<startDockDepth-.01)){blocked=true;blockedByDock=true;break}if(landDepth>.01&&!(startLandDepth>.01&&landDepth<startLandDepth-.01)||rockDepth>.01&&!(startRockDepth>.01&&rockDepth<startRockDepth-.01)){blocked=true;break}
+      s.x=x;s.y=y;startDockDepth=dockDepth;startLandDepth=landDepth;startRockDepth=rockDepth;
     }
     if(blocked||nx===30||nx===W-30||ny===30||ny===H-30){
       helm.speed=0;waypoint=null;
@@ -2729,7 +2745,7 @@ function frame(ms){
   }else if(modal==='fish'&&fishing){
     helm.speed=0;helm.turnRate=0;updateHaste(dt,false);
     fishing.pos+=fishing.dir*dt*85;if(fishing.pos>=100){fishing.pos=100;fishing.dir=-1}if(fishing.pos<=0){fishing.pos=0;fishing.dir=1}
-    if($('needle'))$('needle').style.left='calc('+fishing.pos+'% - 2px)'
+    if($('needle'))$('needle').setAttribute('transform','rotate('+(fishing.pos*3.6)+' 110 110)')
   }else{helm.speed=0;helm.turnRate=0;updateHaste(dt,false)}
   updateAtmosphere(dt);
   if(!scenePaused)sceneClock+=dt;
